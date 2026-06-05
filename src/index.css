@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Saraline Brand Colors */
+    --color-bg-primary: #FAF8F6;
+    --color-bg-secondary: #F6E1E7;
+    --color-bg-beige: #E7D7C9;
+    --color-gold: #C6A77B;
+    --color-gold-hover: #B8986A;
+    --color-text-primary: #171717;
+    --color-text-secondary: #9B938A;
+    --color-border: #E7D7C9;
+    --color-border-light: #F0EBE6;
+    --color-success: #4CAF50;
+    --color-error: #D32F2F;
+    --color-overlay: rgba(23, 23, 23, 0.4);
+
+    /* Admin Dark Theme */
+    --admin-bg: #171717;
+    --admin-sidebar: #111111;
+    --admin-surface: #1E1E1E;
+    --admin-surface-hover: #2A2A2A;
+    --admin-border: #333333;
+    --admin-gold: #C6A77B;
+    --admin-gold-hover: #D4B88A;
+    --admin-text-primary: #FFFFFF;
+    --admin-text-secondary: #9B938A;
+    --admin-text-muted: #6B6560;
+    --admin-success: #4CAF50;
+    --admin-error: #EF5350;
+
+    /* shadcn overrides */
+    --background: 30 33% 97%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 36 33% 63%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 340 38% 92%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 30 25% 90%;
+    --muted-foreground: 25 8% 59%;
+    --accent: 30 25% 90%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 25% 85%;
+    --input: 30 25% 92%;
+    --ring: 36 33% 63%;
+    --radius: 0.5rem;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    direction: rtl;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', 'IBM Plex Sans Arabic', serif;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  ::selection {
+    background-color: rgba(198, 167, 123, 0.3);
+    color: var(--color-text-primary);
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Playfair Display', 'IBM Plex Sans Arabic', serif;
+  }
+
+  .font-body {
+    font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+  }
+
+  .container-saraline {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .container-saraline {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-saraline {
+      padding-left: 80px;
+      padding-right: 80px;
+    }
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-medium transition-all duration-200;
+    background-color: var(--color-gold);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-gold-hover);
+    box-shadow: 0 4px 16px rgba(198, 167, 123, 0.35);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-medium transition-all duration-200 border-[1.5px];
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+    background: transparent;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-gold);
+    color: white;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-medium transition-all duration-200 border-[1.5px];
+    border-color: var(--color-border);
+    color: var(--color-text-primary);
+    background: transparent;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+
+  .text-gold {
+    color: var(--color-gold);
+  }
+
+  .bg-gold {
+    background-color: var(--color-gold);
+  }
+
+  .bg-beige {
+    background-color: var(--color-bg-beige);
+  }
+
+  .bg-pink {
+    background-color: var(--color-bg-secondary);
+  }
+
+  .border-gold {
+    border-color: var(--color-gold);
+  }
+}
+
+@layer utilities {
+  .section-padding {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding-top: 56px;
+      padding-bottom: 56px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+  }
+}
+
+/* Shimmer loading animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.loading-skeleton {
+  background: linear-gradient(90deg, var(--color-border-light) 25%, var(--color-bg-primary) 50%, var(--color-border-light) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease infinite;
+}
+
+/* Smooth scroll with Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}

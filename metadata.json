@@ -1,0 +1,6 @@
+{
+  "name": "Sara Line",
+  "description": "An elegant and modern e-commerce storefront for Sara Line premium jewellery, watches, and accessories with a high-contrast sand-drift minimalist design theme.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

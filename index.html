@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saraline</title>
+    <script>
+      // Handle and suppress MetaMask / browser extension connection/injection errors in sandboxed iframe environment
+      (function() {
+        // Intercept global console.error noise from extension scripts
+        const originalConsoleError = console.error;
+        console.error = function(...args) {
+          const logMsg = args.map(arg => {
+            if (!arg) return '';
+            if (typeof arg === 'string') return arg;
+            return arg.message || JSON.stringify(arg);
+          }).join(' ');
+
+          if (
+            /metamask|ethereum|extension|inpage/i.test(logMsg) ||
+            logMsg.includes('MetaMask') || 
+            logMsg.includes('Failed to connect')
+          ) {
+            // Silently suppress third-party extension injection logs
+            return;
+          }
+          originalConsoleError.apply(console, args);
+        };
+
+        // Suppress unhandled runtime exceptions from injected scripts
+        window.addEventListener('error', function(event) {
+          const errorMsg = event.message || '';
+          const errorSrc = (event.filename || '').toLowerCase();
+          if (
+            /metamask|ethereum|extension|inpage/i.test(errorMsg) ||
+            /metamask|ethereum|extension|inpage/i.test(errorSrc)
+          ) {
+            event.stopImmediatePropagation();
+            event.preventDefault();
+          }
+        }, true);
+
+        // Suppress unhandled promise rejections from injected scripts
+        window.addEventListener('unhandledrejection', function(event) {
+          const reason = event.reason;
+          if (reason) {
+            const reasonStr = typeof reason === 'string' ? reason : (reason.message || '');
+            if (/metamask|ethereum|extension|inpage/i.test(reasonStr)) {
+              event.stopImmediatePropagation();
+              event.preventDefault();
+            }
+          }
+        }, true);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
